@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CryptoTrack - Live cryptocurrency prices and market overview."
+    />
+
+    <!-- ========================================== -->
+    <!-- GOOGLE FONTS -->
+    <!-- ========================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ========================================== -->
+    <!-- LUCIDE ICONS -->
+    <!-- ========================================== -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ========================================== -->
+    <!-- CHART.JS -->
+    <!-- ========================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js" defer></script>
+    <title>CryptoTrack | Market Overview</title>
+  </head>
+  <body>
+    <!-- ========================================== -->
+    <!-- BACKGROUND EFFECTS -->
+    <!-- ========================================== -->
+
+    <div class="background-effects" aria-hidden="true">
+      <div class="background-grid"></div>
+
+      <div class="ambient-glow glow-purple"></div>
+      <div class="ambient-glow glow-blue"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HEADER / NAVIGATION -->
+    <!-- ========================================== -->
+
+    <header class="header">
+      <a href="#" class="logo">
+        <i data-lucide="box"></i>
+        <h2>Crypto<span>Track</span></h2>
+      </a>
+
+      <nav class="nav">
+        <a href="#" class="nav-link active"> Market Overview </a>
+      </nav>
+
+      <span class="full-app-date" id="fullAppDateValue">
+        Last update: Dec 1, 2026, 10:00
+      </span>
+
+      <button type="button" class="refresh-btn" id="refreshBtn">
+        <i data-lucide="refresh-cw"></i>
+        <span>Refresh</span>
+      </button>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================== -->
+
+    <main class="main-content">
+      <p id="apiErrorMessage" class="negative" role="status" hidden></p>
+      <!-- ========================================== -->
+      <!-- FEATURED CRYPTO CARDS -->
+      <!-- ========================================== -->
+
+      <section class="crypto-stats">
+        <div class="crypto-cards">
+          <div class="crypto-card active">
+            <div class="crypto-card-header">
+              <img
+                src="https://essamamdani.github.io/open-crypto-icons/icons/colored/btc.svg"
+                alt="Bitcoin"
+                class="crypto-icon"
+              />
+              <p>Bitcoin</p>
+              <span>BTC</span>
+            </div>
+
+            <div class="crypto-card-content">
+              <p class="crypto-price">$102,548,20</p>
+
+              <div class="crypto-percentage-stat">
+                <i data-lucide="arrow-up"></i>
+                <span>+2,34%</span>
+              </div>
+            </div>
+
+            <div class="crypto-card-graph">
+              <canvas class="crypto-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MAIN PRICE CHART -->
+      <!-- ========================================== -->
+
+      <section class="main-price-chart-section">
+        <div class="main-price-chart-header">
+          <div class="main-price-title">
+            <img
+              src="https://essamamdani.github.io/open-crypto-icons/icons/colored/btc.svg"
+              alt="Bitcoin"
+              class="crypto-logo"
+              id="cryptoMainLogo"
+            />
+
+            <div class="main-price-content">
+              <div class="crypto-main-name">
+                <h2 id="cryptoMainName">Bitcoin</h2>
+                <span id="cryptoMainSymbol">(BTC)</span>
+              </div>
+
+              <p id="cryptoMainDescription">The world's first cryptocurrency</p>
+            </div>
+          </div>
+
+          <p id="cryptoMainPriceValue">$102,548,20</p>
+
+          <div class="crypto-main-percentage-box positive">
+            <i data-lucide="arrow-up"></i>
+            <span id="cryptoMainPercentage">+2.34% (24h)</span>
+          </div>
+        </div>
+
+        <div class="crypto-main-chart">
+          <canvas id="cryptoMainChart"></canvas>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- CRYPTO DETAILS -->
+        <!-- ========================================== -->
+        <div class="crypto-main-info">
+          <!-- MARKET CAP -->
+          <div class="crypto-main-info-box">
+            <div class="crypto-market-cap">
+              <i data-lucide="layers"></i>
+              <p>Market Cap</p>
+            </div>
+
+            <p id="cryptoMarketCapValue">$2.01T</p>
+            <span id="cryptoMarketCapPercentage">+2.31%</span>
+          </div>
+
+          <!-- 24H VOLUME -->
+          <div class="crypto-main-info-box">
+            <div class="crypto-volume">
+              <i data-lucide="chart-no-axes-column-increasing"></i>
+              <p>24h Volume</p>
+            </div>
+
+            <p id="cryptoVolumeValue">$48.52B</p>
+            <span id="cryptoVolumePercentage">+5.12%</span>
+          </div>
+
+          <!-- CIRCULATING SUPPLY -->
+          <div class="crypto-main-info-box">
+            <div class="crypto-circulating-supply">
+              <i data-lucide="refresh-cw"></i>
+              <p>Circulating Supply</p>
+            </div>
+
+            <p id="cryptoCirculatingSupplyValue">19.87M BTC</p>
+            <span id="cryptoCirculatingSupplyPercentage">94.62%</span>
+          </div>
+
+          <!-- MAX SUPPLY -->
+          <div class="crypto-main-info-box">
+            <div class="crypto-max-supply">
+              <i data-lucide="infinity"></i>
+              <p>Max Supply</p>
+            </div>
+
+            <p id="cryptoMaxSupplyValue">21M BTC</p>
+            <span id="cryptoMaxSupplyDescription">Total Supply Limit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- MARKET STATISTICS -->
+      <!-- ========================================== -->
+      <section class="crypto-market-section" id="cryptoMarket">
+        <div class="crypto-market-header">
+          <div class="crypto-market-title">
+            <h2>Crypto Market</h2>
+            <p>Live cryptocurrency prices, market cap and 24h change.</p>
+          </div>
+
+          <div class="crypto-market-actions">
+            <!-- SEARCH -->
+
+            <div class="crypto-search-box">
+              <i data-lucide="search"></i>
+
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search cryptocurrency..."
+                aria-label="Search cryptocurrency"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- SORTING -->
+
+            <div class="crypto-sort-box">
+              <label for="sortSelect">Sort by:</label>
+
+              <select id="sortSelect">
+                <option value="market-cap">Market Cap</option>
+                <option value="price-high">Highest Price</option>
+                <option value="price-low">Lowest Price</option>
+                <option value="change-high">Top Gainers</option>
+                <option value="change-low">Top Losers</option>
+                <option value="volume">24h Volume</option>
+                <option value="name-az">Name A–Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- CRYPTO MARKET TABLE -->
+        <!-- ========================================== -->
+
+        <div class="crypto-table-wrapper">
+          <table class="crypto-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Price (USD)</th>
+                <th scope="col">24h Change</th>
+                <th scope="col">Market Cap</th>
+                <th scope="col">Volume (24h)</th>
+                <th scope="col">7d Chart</th>
+              </tr>
+            </thead>
+
+            <tbody id="cryptoTableBody">
+              <!-- BITCOIN -->
+
+              <tr class="crypto-table-row">
+                <td class="crypto-rank">1</td>
+
+                <td>
+                  <div class="crypto-table-name">
+                    <img
+                      src="https://essamamdani.github.io/open-crypto-icons/icons/colored/btc.svg"
+                      alt="Bitcoin"
+                      class="crypto-icon"
+                    />
+                    <p>Bitcoin</p>
+                    <span>BTC</span>
+                  </div>
+                </td>
+
+                <td class="crypto-table-price">$102,547.20</td>
+                <td class="crypto-table-change positive">+2.34%</td>
+                <td class="crypto-table-market-cap">$2.01T</td>
+                <td class="crypto-table-volume">$48.27B</td>
+
+                <td>
+                  <div class="crypto-table-graph">
+                    <canvas class="crypto-table-chart"></canvas>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- ETHEREUM -->
+
+              <tr class="crypto-table-row">
+                <td class="crypto-rank">2</td>
+
+                <td>
+                  <div class="crypto-table-name">
+                    <img
+                      src="https://essamamdani.github.io/open-crypto-icons/icons/colored/eth.svg"
+                      alt="Ethereum"
+                      class="crypto-icon"
+                    />
+                    <p>Ethereum</p>
+                    <span>ETH</span>
+                  </div>
+                </td>
+
+                <td class="crypto-table-price">$3,289.75</td>
+                <td class="crypto-table-change positive">+1.67%</td>
+                <td class="crypto-table-market-cap">$395.13B</td>
+                <td class="crypto-table-volume">$23.49B</td>
+
+                <td>
+                  <div class="crypto-table-graph">
+                    <canvas class="crypto-table-chart"></canvas>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- SOLANA -->
+
+              <tr class="crypto-table-row">
+                <td class="crypto-rank">3</td>
+
+                <td>
+                  <div class="crypto-table-name">
+                    <img
+                      src="https://essamamdani.github.io/open-crypto-icons/icons/colored/sol.svg"
+                      alt="Solana"
+                      class="crypto-icon"
+                    />
+                    <p>Solana</p>
+                    <span>SOL</span>
+                  </div>
+                </td>
+
+                <td class="crypto-table-price">$235.18</td>
+                <td class="crypto-table-change positive">+4.21%</td>
+                <td class="crypto-table-market-cap">$112.56B</td>
+                <td class="crypto-table-volume">$7.28B</td>
+
+                <td>
+                  <div class="crypto-table-graph">
+                    <canvas class="crypto-table-chart"></canvas>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- BNB -->
+
+              <tr class="crypto-table-row">
+                <td class="crypto-rank">4</td>
+
+                <td>
+                  <div class="crypto-table-name">
+                    <img
+                      src="https://essamamdani.github.io/open-crypto-icons/icons/colored/bnb.svg"
+                      alt="BNB"
+                      class="crypto-icon"
+                    />
+                    <p>BNB</p>
+                    <span>BNB</span>
+                  </div>
+                </td>
+
+                <td class="crypto-table-price">$683.42</td>
+                <td class="crypto-table-change negative">-0.82%</td>
+                <td class="crypto-table-market-cap">$103.82B</td>
+                <td class="crypto-table-volume">$2.91B</td>
+
+                <td>
+                  <div class="crypto-table-graph">
+                    <canvas class="crypto-table-chart"></canvas>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- XRP -->
+
+              <tr class="crypto-table-row">
+                <td class="crypto-rank">5</td>
+
+                <td>
+                  <div class="crypto-table-name">
+                    <img
+                      src="https://essamamdani.github.io/open-crypto-icons/icons/colored/xrp.svg"
+                      alt="XRP"
+                      class="crypto-icon"
+                    />
+                    <p>XRP</p>
+                    <span>XRP</span>
+                  </div>
+                </td>
+
+                <td class="crypto-table-price">$3.12</td>
+                <td class="crypto-table-change positive">+1.28%</td>
+                <td class="crypto-table-market-cap">$178.76B</td>
+                <td class="crypto-table-volume">$5.46B</td>
+
+                <td>
+                  <div class="crypto-table-graph">
+                    <canvas class="crypto-table-chart"></canvas>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
