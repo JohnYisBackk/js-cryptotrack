@@ -4,7 +4,7 @@ A modern and fully responsive cryptocurrency dashboard built with Vanilla JavaSc
 
 ## 🌐 Live Demo
 
-**[🚀 Launch CryptoTrack]()**
+**[🚀 Launch CryptoTrack](https://johnyisbackk.github.io/js-cryptotrack/)**
 
 ## 📸 Preview
 
